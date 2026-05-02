@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BOC Bank System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏦 BOC Bank Dashboard</h1>
+
+    <!-- Top Action -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Customer List</h3>
+        <a href="/add" class="btn">➕ Add Customer</a>
+    </div>
+
+    <!-- Summary Cards -->
+    <div style="display:flex; gap:15px; margin-top:20px;">
+        <div class="card">
+            <h4>Total Customers</h4>
+            <p>{{ customers|length }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Active Accounts</h4>
+            <p>{{ customers|length }}</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>City</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for c in customers %}
+        <tr>
+            <td>{{ c.CustomerID }}</td>
+            <td>{{ c.FirstName }}</td>
+            <td>{{ c.LastName }}</td>
+            <td>{{ c.City }}</td>
+            <td>{{ c.PhoneNumber }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
